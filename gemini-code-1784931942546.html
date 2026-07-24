@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Day in Town with Rachel Green - Interactive English Activity</title>
+    <style>
+        :root {
+            --primary-color: #d946ef;
+            --secondary-color: #8b5cf6;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .profile-item {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .interactive-section {
+            margin-top: 15px;
+        }
+
+        .question-box {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.1);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background-color: #c026d3;
+        }
+
+        .submit-all-container {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+
+        .submit-all-btn {
+            background-color: #10b981;
+            font-size: 1.1rem;
+            padding: 15px 30px;
+        }
+
+        .submit-all-btn:hover {
+            background-color: #059669;
+        }
+
+        .feedback {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #10b981;
+            font-weight: 600;
+            display: none;
+        }
+
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .grammar-table th, .grammar-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        .grammar-table th {
+            background-color: #f8fafc;
+        }
+
+        .footer-tip {
+            font-style: italic;
+            background: #fdf4ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>A Day in Town with Rachel Green</h1>
+        <p>An interactive English lesson plan practicing conditionals, city life, and routine.</p>
+    </header>
+
+    <!-- Part 1: Profile -->
+    <div class="card">
+        <h2>Part 1: The "Rachel" Profile</h2>
+        <p>Review Rachel's traits before you start answering the questions:</p>
+        <div class="profile-grid">
+            <div class="profile-item"><strong>Loves:</strong> Fashion, high-end shopping, brunch, gossip, social settings.</div>
+            <div class="profile-item"><strong>Dislikes:</strong> Camping, rugged activities, doing her own laundry.</div>
+            <div class="profile-item"><strong>Vibe:</strong> Sophisticated, trendy, high-maintenance.</div>
+        </div>
+    </div>
+
+    <!-- Part 2: Interactive Activity -->
+    <div class="card">
+        <h2>Part 2: If Rachel came to visit...</h2>
+        <p>Complete the sentences below. Type your answers and click save!</p>
+        
+        <div class="interactive-section">
+            <div class="question-box">
+                <label for="q1">1. If Rachel came to visit our city, I would take her to... because...</label>
+                <textarea id="q1" placeholder="Type your answer here..."></textarea>
+                <button onclick="saveAnswer('q1')">Save Answer</button>
+                <span id="q1-feedback" class="feedback">Saved successfully!</span>
+            </div>
+
+            <div class="question-box">
+                <label for="q2">2. If we went shopping together, she would definitely want to visit... instead of...</label>
+                <textarea id="q2" placeholder="Type your answer here..."></textarea>
+                <button onclick="saveAnswer('q2')">Save Answer</button>
+                <span id="q2-feedback" class="feedback">Saved successfully!</span>
+            </div>
+
+            <div class="question-box">
+                <label for="q3">3. If she asked me to suggest a place for brunch, I would recommend... because it has the best...</label>
+                <textarea id="q3" placeholder="Type your answer here..."></textarea>
+                <button onclick="saveAnswer('q3')">Save Answer</button>
+                <span id="q3-feedback" class="feedback">Saved successfully!</span>
+            </div>
+
+            <div class="question-box">
+                <label for="q4">4. If she forgot her luggage at the airport, she would panic. I would tell her...</label>
+                <textarea id="q4" placeholder="Type your answer here..."></textarea>
+                <button onclick="saveAnswer('q4')">Save Answer</button>
+                <span id="q4-feedback" class="feedback">Saved successfully!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Part 3: Roleplay -->
+    <div class="card">
+        <h2>Part 3: Roleplay - Planning the Day with a Toddler</h2>
+        <p><strong>Scenario:</strong> Rachel is visiting with her toddler, Emma. Find a balance between luxury and toddler-friendliness.</p>
+        <div class="question-box">
+            <label for="q5">If you had to choose one place that is both sophisticated for Rachel and toddler-friendly for Emma, where would you take them?</label>
+            <textarea id="q5" placeholder="Type your plan here..."></textarea>
+            <button onclick="saveAnswer('q5')">Save Answer</button>
+            <span id="q5-feedback" class="feedback">Saved successfully!</span>
+        </div>
+    </div>
+
+    <!-- Part 4: Grammar Focus -->
+    <div class="card">
+        <h2>Part 4: Grammar Focus - Routine vs. Hypothetical</h2>
+        <table class="grammar-table">
+            <tr>
+                <th>Focus</th>
+                <th>Example Structure</th>
+            </tr>
+            <tr>
+                <td><strong>The Routine</strong> (Present Simple)</td>
+                <td>"Usually, I take my daughter to the park at 4:00 PM."</td>
+            </tr>
+            <tr>
+                <td><strong>The Hypothetical</strong> (Second Conditional)</td>
+                <td>"If Rachel were here, I would take her to the park too, but we would drink expensive coffee."</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Discussion & Tip -->
+    <div class="card">
+        <h2>Part 5: Discussion & Reflection</h2>
+        <div class="question-box">
+            <label for="q6">If you were Rachel, which character from Friends would you call to help you look after your daughter for an hour?</label>
+            <textarea id="q6" placeholder="Type your answer here..."></textarea>
+            <button onclick="saveAnswer('q6')">Save Answer</button>
+            <span id="q6-feedback" class="feedback">Saved successfully!</span>
+        </div>
+        
+        <div class="footer-tip">
+            <strong>Teacher's Tip:</strong> Contrast your daily routine with a 3-year-old against how you imagine a character like Rachel would handle motherhood!
+        </div>
+    </div>
+
+    <!-- Send All Answers via Email Button -->
+    <div class="submit-all-container">
+        <button class="submit-all-btn" onclick="sendAllAnswers()">📧 Send All Answers to Teacher's Email</button>
+    </div>
+
+</div>
+
+<script>
+    function saveAnswer(id) {
+        const textarea = document.getElementById(id);
+        const feedback = document.getElementById(id + '-feedback');
+        
+        if(textarea.value.trim() === "") {
+            alert("Please write something before saving!");
+            return;
+        }
+
+        // Save to localStorage for persistence
+        localStorage.setItem(id, textarea.value);
+        
+        // Show feedback effect
+        feedback.style.display = 'inline';
+        setTimeout(() => {
+            feedback.style.display = 'none';
+        }, 2000);
+    }
+
+    function sendAllAnswers() {
+        const q1 = localStorage.getItem('q1') || document.getElementById('q1').value || '[Not answered]';
+        const q2 = localStorage.getItem('q2') || document.getElementById('q2').value || '[Not answered]';
+        const q3 = localStorage.getItem('q3') || document.getElementById('q3').value || '[Not answered]';
+        const q4 = localStorage.getItem('q4') || document.getElementById('q4').value || '[Not answered]';
+        const q5 = localStorage.getItem('q5') || document.getElementById('q5').value || '[Not answered]';
+        const q6 = localStorage.getItem('q6') || document.getElementById('q6').value || '[Not answered]';
+
+        const email = "julianagrasi.ii@gmail.com";
+        const subject = encodeURIComponent("Student Answers: A Day in Town with Rachel Green");
+        
+        const body = encodeURIComponent(
+            `Here are my answers for the English activity:\n\n` +
+            `1. If Rachel came to visit:\n${q1}\n\n` +
+            `2. Shopping together:\n${q2}\n\n` +
+            `3. Brunch recommendation:\n${q3}\n\n` +
+            `4. Luggage forgotten:\n${q4}\n\n` +
+            `5. Toddler-friendly luxury spot:\n${q5}\n\n` +
+            `6. Friends character to babysit:\n${q6}`
+        );
+
+        // Opens the user's default email client pre-filled with the answers
+        window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    }
+
+    // Load saved answers on page load if any exist
+    window.onload = function() {
+        const fields = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'];
+        fields.forEach(id => {
+            const saved = localStorage.getItem(id);
+            if (saved) {
+                document.getElementById(id).value = saved;
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
